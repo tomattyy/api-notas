@@ -1,5 +1,6 @@
 services:
   api-node:
+
     build:
       context: .
       dockerfile: Dockerfile
@@ -11,18 +12,23 @@ services:
     
     environment:
       PORT: 3000
-      DB_HOST: postgres
+      DB_HOST: localhost
       DB_PORT: 5432
       DB_USER: postgres
       DB_PASSWORD: postgres
       DB_NAME: notas_db
 
     depends_on:
-      - postgres
+      postgres-db:
+        condition: service_healty
 
     restart: unless-stopped
 
-  postgres:
+    networks:
+      - app-network
+
+  postgres-db:
+
     image: postgres:17-alpine
 
     container_name: postgres-db
@@ -48,4 +54,3 @@ volumes:
 
 networks:
   app-network:
-    external: true
