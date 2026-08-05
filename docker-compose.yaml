@@ -1,14 +1,48 @@
 services:
+
   api-node:
+
     build:
       context: .
       dockerfile: Dockerfile
     
-    container_name: api-node
-    restart: unless-stopped
+    container_name: api-notas
 
     ports:
       - "3000:3000"
     
     environment:
       NODE_ENV: production
+      PORT: 3000
+      DB_HOST: notas_db
+      DB_PORT: 5432
+      DB_USER: postgres
+      DB_PASSWORD: postgres
+      DB_NAME: notas_db
+    
+    depends_on:
+      - postgres-db
+
+    restart: always
+
+  postgres-db:
+
+    image: postgres:17-alpine
+
+    container_name: postgres-db
+
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: notas_db
+
+    ports:
+      - "5432:5432"
+
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+    restart: always
+
+volumes:
+  postgres_data:
