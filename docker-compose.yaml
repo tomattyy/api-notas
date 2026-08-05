@@ -9,12 +9,12 @@ services:
     container_name: api-notas
 
     ports:
-      - "3001:3000"
+      - "3000:3000"
     
     environment:
       NODE_ENV: production
-      PORT: 3001
-      DB_HOST: localhost
+      PORT: 3000
+      DB_HOST: notas_db
       DB_PORT: 5432
       DB_USER: postgres
       DB_PASSWORD: postgres
