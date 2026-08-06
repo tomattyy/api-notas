@@ -12,13 +12,11 @@ services:
       - "3000:3000"
     
     environment:
-      NODE_ENV: production
-      PORT: 3000
-      DB_HOST: notas_db
+      DB_HOST: postgres-db
       DB_PORT: 5432
       DB_USER: postgres
       DB_PASSWORD: postgres
-      DB_NAME: notas_db
+      DB_NAME: postgres-db
     
     depends_on:
       - postgres-db
@@ -29,12 +27,12 @@ services:
 
     image: postgres:17-alpine
 
-    container_name: postgres-db
+    container_name: notas-db
 
     environment:
       POSTGRES_USER: postgres
       POSTGRES_PASSWORD: postgres
-      POSTGRES_DB: notas_db
+      POSTGRES_DB: postgres-db
 
     ports:
       - "5432:5432"
