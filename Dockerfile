@@ -12,13 +12,9 @@ FROM node:24-alpine
 
 WORKDIR /app
 
-ENV NODE_ENV=production
-
 COPY --from=dependencies /app/node_modules ./node_modules
 COPY . .
 
-USER node
-
 EXPOSE 3000
 
-CMD ["npm", "start"]
+CMD ["node", "index.js"]
