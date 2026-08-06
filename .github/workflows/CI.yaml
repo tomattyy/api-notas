@@ -27,4 +27,4 @@ jobs:
           context: .
           push: false
           load: true
-          tags: frontend:test
+          tags: backend:test
