@@ -16,7 +16,7 @@ jobs:
 
       - name: Extract Docker image metadata
         id: meta
-        uses: docker/metadata-actions@v6
+        uses: docker/metadata-action@v6
         with:
           images: ${{ secrets.DOCKER_USERNAME }}/api-notas
 
